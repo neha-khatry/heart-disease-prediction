@@ -10,7 +10,7 @@
 
 ## Overview
 
-This project builds and evaluates multiple machine learning models to predict whether a patient has heart disease based on 13 clinical features. The saved model achieves **78.7% accuracy** and a **0.91 ROC-AUC score**.
+This project builds and evaluates multiple machine learning models to predict whether a patient has heart disease based on 13 clinical features. The saved model achieves **80.3% accuracy** and a **0.91 ROC-AUC score**.
 
 ---
 
