@@ -44,7 +44,7 @@ This project builds and evaluates multiple machine learning models to predict wh
 ## Project Structure
 
 ```
-Heart_Disease_Prediction/
+heart-disease-prediction/
 │
 ├── heart.csv                        # Dataset
 ├── Heart_Disease_Prediction.ipynb   # Main notebook
@@ -79,11 +79,11 @@ Data Loading → EDA → Cleaning → Preprocessing → Model Training → Evalu
 | Logistic Regression | 82.0% | 0.89 | 82% |
 | Random Forest | 80.3% | 0.90 | 75% |
 | XGBoost | 78.7% | 0.86 | 75% |
-| **Tuned Random Forest (saved model)** | **78.7%** | **0.91** | **71%** |
+| **Tuned Random Forest (saved model)** | **80.3%** | **0.91** | **71%** |
 
 The tuned Random Forest is saved for its ROC-AUC. Logistic Regression has higher accuracy and recall at the default threshold.
 
-**Tuned parameters:** `max_depth=5`, `min_samples_leaf=2`, `min_samples_split=10`, `n_estimators=200`
+**Tuned parameters:** `max_depth=5`, `min_samples_leaf=4`, `min_samples_split=10`, `n_estimators=200`
 
 ### Key Findings
 
