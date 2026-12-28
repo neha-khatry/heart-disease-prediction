@@ -10,14 +10,14 @@
 
 ## Overview
 
-This project builds and evaluates multiple machine learning models to predict whether a patient has heart disease based on 13 clinical features. The best model achieves **83.6% accuracy** and a **0.91 ROC-AUC score**.
+This project builds and evaluates multiple machine learning models to predict whether a patient has heart disease based on 13 clinical features. The saved model achieves **78.7% accuracy** and a **0.91 ROC-AUC score**.
 
 ---
 
 ## Dataset
 
-- **Source**: [UCI Heart Disease Dataset](https://www.kaggle.com/datasets/redwankarimsony/heart-disease-uci) via Kaggle
-- **Rows**: 303 patients
+- **Source:** [Heart Disease UCI (Kaggle)](https://www.kaggle.com/datasets/ronitf/heart-disease-uci), originally from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/45/heart+disease)
+- **Rows**: 303 (302 patients after removing a duplicate)
 - **Features**: 13 clinical features + 1 target column
 - **Target**: 0 = No heart disease, 1 = Heart disease
 
@@ -48,7 +48,7 @@ Heart_Disease_Prediction/
 │
 ├── heart.csv                        # Dataset
 ├── Heart_Disease_Prediction.ipynb   # Main notebook
-├── heart_disease_model.pkl          # Saved Random Forest model
+├── heart_disease_model.pkl          # Saved tuned Random Forest model
 ├── scaler.pkl                       # Saved StandardScaler
 └── README.md                        # Project documentation
 ```
@@ -62,7 +62,7 @@ Data Loading → EDA → Cleaning → Preprocessing → Model Training → Evalu
 ```
 
 1. **Exploratory Data Analysis** — distributions, correlation heatmap, target balance
-2. **Data Cleaning** — verified zero missing values, confirmed binary target
+2. **Data Cleaning** — verified zero missing values, removed a duplicate row, corrected inverted target labels
 3. **Preprocessing** — StandardScaler on continuous features, 80/20 train/test split
 4. **Model Training** — Logistic Regression, Random Forest, XGBoost
 5. **Evaluation** — accuracy, ROC-AUC, confusion matrix, classification report
@@ -74,24 +74,22 @@ Data Loading → EDA → Cleaning → Preprocessing → Model Training → Evalu
 
 ## Results
 
-| Model | Accuracy | ROC-AUC |
-|---|---|---|
-| **Random Forest** | **83.6%** | **0.91** |
-| Logistic Regression | 80.3% | 0.87 |
-| XGBoost | 80.3% | 0.86 |
+| Model | Accuracy | ROC-AUC | Disease Recall |
+|---|---|---|---|
+| Logistic Regression | 82.0% | 0.89 | 82% |
+| Random Forest | 80.3% | 0.90 | 75% |
+| XGBoost | 78.7% | 0.86 | 75% |
+| **Tuned Random Forest (saved model)** | **78.7%** | **0.91** | **71%** |
 
-**Best model: Random Forest** with the following tuned parameters:
-- `max_depth`: 5
-- `min_samples_leaf`: 4
-- `min_samples_split`: 2
-- `n_estimators`: 200
+The tuned Random Forest is saved for its ROC-AUC. Logistic Regression has higher accuracy and recall at the default threshold.
+
+**Tuned parameters:** `max_depth=5`, `min_samples_leaf=2`, `min_samples_split=10`, `n_estimators=200`
 
 ### Key Findings
 
-- `cp` (chest pain type) is the strongest positive predictor (+0.43 correlation)
-- `thalach` (max heart rate) is the second strongest (+0.42)
-- `exang` (exercise angina) and `oldpeak` are the strongest negative predictors
-- All models achieved high recall (91–97%) for detecting disease — critical for medical use
+- `exang` (+0.44) and `oldpeak` (+0.43) have the strongest positive correlation with heart disease
+- `cp` (-0.43) and `thalach` (-0.42) have the strongest negative correlation
+- The original labels were inverted (1 meant healthy), so they are flipped during preprocessing
 
 ---
 
@@ -99,7 +97,7 @@ Data Loading → EDA → Cleaning → Preprocessing → Model Training → Evalu
 
 ```bash
 # Clone the repository
-git clone https://github.com/Nehu2021/heart-disease-prediction.git
+git clone https://github.com/neha-khatry/heart-disease-prediction
 cd heart-disease-prediction
 
 # Install dependencies
@@ -147,7 +145,7 @@ jupyter
 ## Author
 
 **Neha Khatri**  
-[GitHub](https://github.com/neha-khatry). [LinkedIn](https://www.linkedin.com/in/neha-k-1a5917335) 
+[GitHub](https://github.com/neha-khatry) · [LinkedIn](https://www.linkedin.com/in/neha-khatry) 
 
 ---
 
